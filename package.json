@@ -1,0 +1,20 @@
+{
+  "name": "whisper-wall",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "generate-config": "node ./scripts/generate-firebase-config.cjs",
+    "predev": "npm run generate-config",
+    "prebuild": "npm run generate-config",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "firebase": "^11.7.1"
+  },
+  "devDependencies": {
+    "vite": "^6.3.5"
+  }
+}

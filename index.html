@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Whisper Wall — Express Freely, Stay Anonymous</title>
+  <meta name="description" content="An anonymous wall where you can share thoughts, feelings, and confessions. No accounts, no tracking — just pure expression." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤫</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <canvas id="particles"></canvas>
+
+  <header id="header">
+    <div class="header-content">
+      <h1 class="logo">🤫 Whisper Wall</h1>
+      <p class="tagline">Express freely. Stay anonymous.</p>
+      <div class="stats" id="stats">
+        <span class="stat-pill"><span id="total-count">0</span> whispers shared</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="compose" class="compose-section">
+      <div class="compose-card glass">
+        <div class="compose-header">
+          <span class="compose-icon">✨</span>
+          <span>What's on your mind?</span>
+        </div>
+        <textarea id="whisper-input" placeholder="Share your thoughts, feelings, confessions... No one will ever know it's you 🤫" maxlength="500" rows="3"></textarea>
+        <div class="compose-footer">
+          <div class="mood-selector">
+            <span class="mood-label">Mood:</span>
+            <div class="moods" id="mood-selector">
+              <button class="mood-btn active" data-mood="🤫" title="Secret">🤫</button>
+              <button class="mood-btn" data-mood="😊" title="Happy">😊</button>
+              <button class="mood-btn" data-mood="😢" title="Sad">😢</button>
+              <button class="mood-btn" data-mood="😡" title="Angry">😡</button>
+              <button class="mood-btn" data-mood="🥰" title="Love">🥰</button>
+              <button class="mood-btn" data-mood="😂" title="Funny">😂</button>
+              <button class="mood-btn" data-mood="🤔" title="Thinking">🤔</button>
+              <button class="mood-btn" data-mood="😱" title="Shocked">😱</button>
+              <button class="mood-btn" data-mood="🔥" title="Fire">🔥</button>
+              <button class="mood-btn" data-mood="💀" title="Dead">💀</button>
+            </div>
+          </div>
+          <div class="compose-actions">
+            <span id="char-count" class="char-count">0/500</span>
+            <button id="whisper-btn" class="whisper-btn" disabled>
+              <span>Whisper</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2L15 22L11 13L2 9L22 2Z"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="feed" class="feed-section">
+      <div class="feed-header">
+        <h2>The Wall</h2>
+        <div class="feed-filters">
+          <button class="filter-btn active" data-filter="latest" id="filter-latest">Latest</button>
+          <button class="filter-btn" data-filter="popular" id="filter-popular">Popular</button>
+        </div>
+      </div>
+      <div id="whisper-feed" class="whisper-grid"></div>
+      <div id="loading" class="loading">
+        <div class="spinner"></div>
+        <span>Loading whispers...</span>
+      </div>
+      <div id="empty-state" class="empty-state" style="display:none;">
+        <span class="empty-emoji">🤫</span>
+        <p>No whispers yet. Be the first to share!</p>
+      </div>
+    </section>
+  </main>
+
+  <footer id="footer">
+    <p>Made with 💜 — Your identity is always safe here</p>
+    <p>Developed by Shafiur Rahman shafim</p>
+  </footer>
+
+  <div id="toast-container" class="toast-container"></div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
